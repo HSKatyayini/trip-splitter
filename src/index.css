@@ -1,0 +1,77 @@
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #17262b;
+  --muted: #5a6b70;
+  --line: #d5dedc;
+  --sea: #0f6b6b;
+  --sea-dark: #0a4f4f;
+  --get: #12683a;
+  --owe: #a63a1f;
+  --focus: #e0a100;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+a { color: var(--sea); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 0.75rem 1rem; background: var(--sea-dark); color: #fff; }
+.brand { font-weight: 700; }
+nav { display: flex; gap: 0.25rem; }
+.nav-link { color: #e6f2f1; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px; border-bottom: 3px solid transparent; }
+.nav-link:hover { background: rgba(255, 255, 255, 0.12); }
+.nav-link.active { color: #fff; font-weight: 700; border-bottom-color: #ffd166; }
+
+.balances { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.5rem; }
+.balance { background: var(--surface); border: 1px solid var(--line); border-left-width: 5px; border-radius: 4px; padding: 0.5rem 0.75rem; display: flex; flex-direction: column; }
+.balance.gets-back { border-left-color: var(--get); }
+.balance.gets-back span { color: var(--get); }
+.balance.owes { border-left-color: var(--owe); }
+.balance.owes span { color: var(--owe); }
+.balance.settled span { color: var(--muted); }
+
+.flash { background: #e3f4ea; border: 1px solid #9bd3b0; padding: 0.6rem 0.9rem; border-radius: 4px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+.total { margin: 0; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 4px; padding: 1.5rem; text-align: center; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #eaf0ee; font-size: 0.9rem; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+.field.inline { margin-bottom: 0; }
+label { font-weight: 600; }
+input[type='text'], input[type='date'], select { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid #8fa3a0; border-radius: 4px; background: #fff; max-width: 24rem; width: 100%; }
+[aria-invalid='true'] { border-color: var(--owe) !important; border-width: 2px !important; }
+.error { color: var(--owe); margin: 0; font-size: 0.9rem; }
+.hint { color: var(--muted); font-size: 0.8rem; }
+fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 0.75rem 1rem; margin: 0 0 1rem; max-width: 28rem; }
+legend { font-weight: 600; padding: 0 0.3rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+.choice { font-weight: 400; display: inline-flex; align-items: center; gap: 0.4rem; }
+.actions { display: flex; gap: 0.75rem; }
+button { font: inherit; padding: 0.5rem 1rem; border: 1px solid var(--sea); background: #fff; color: var(--sea-dark); border-radius: 4px; cursor: pointer; }
+button:hover { background: #eaf4f3; }
+button.primary { background: var(--sea); color: #fff; }
+button.primary:hover { background: var(--sea-dark); }
+button.danger { color: var(--owe); border-color: var(--owe); padding: 0.25rem 0.6rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table, tbody, tr, td { display: block; }
+  tr { border: 1px solid var(--line); border-radius: 4px; margin-bottom: 0.75rem; padding: 0.25rem 0; }
+  td { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 0; padding: 0.3rem 0.75rem; text-align: right; }
+  td::before { content: attr(data-label); font-weight: 600; text-align: left; color: var(--muted); }
+  td.row-actions::before { content: none; }
+  td.row-actions { justify-content: flex-end; }
+}
